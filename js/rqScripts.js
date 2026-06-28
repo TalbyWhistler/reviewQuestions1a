@@ -25,7 +25,25 @@ function chapterButton(chapter)
     console.log("Chapter button",chapter);
     document.getElementById("selectedChapterIndicator").innerHTML=chapter;
     activeChapter=chapter;
-    callBackendQa("fetchQa",{chapter:chapter},console.log);
+    callBackendQa("fetchQa",{chapter:chapter},printQa);
+}
+
+
+function printQa(data)
+{
+    let topCount=data["questions"].length>data["answers"].length?data["questions"].length:data["answersLength"];
+    let internalQuestions=[];
+    
+    let tableOpener=
+    `
+        <table><tbody>
+    `;
+    let tableCloser=
+    `
+        </tbody></table>
+    `;
+    let tableRows='';
+
 }
 
 
