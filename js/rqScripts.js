@@ -31,9 +31,21 @@ function chapterButton(chapter)
 
 function printQa(data)
 {
-    let topCount=data["questions"].length>data["answers"].length?data["questions"].length:data["answersLength"];
+    const NUM_QUESTIONS=20;
+    let questionsLength=data["questions"].length;
+    let answersLength=data["answers"].length;
     let internalQuestions=[];
+    let internalAnswers=[];
+    for(let i=0;i<questionsLength;i++)
+    {
+        internalQuestions[data["questions"][i]["questionNo"]]=data["questions"][i]["questionText"];
+    }
+    for(let i=0;i<answersLength;i++)
+    {
+        internalAnswers[data["answers"][i]["questionNo"]]=data["answers"][i]["answerText"];
+    }
     
+    let tableLabel=`<label><strong>Chapter ${activeChapter} Review Questions and Answers</strong></label>`
     let tableOpener=
     `
         <table><tbody>
@@ -43,6 +55,29 @@ function printQa(data)
         </tbody></table>
     `;
     let tableRows='';
+    console.log(internalQuestions);
+    console.log(internalAnswers);
+    for(let i=0;i<NUM_QUESTIONS;i++)
+    {
+      //  console.log(i);
+        if (internalQuestions[i] || internalAnswers[i])
+        {
+            tableRows=tableRows+
+             `
+                <tr>
+                    <td class="questions">${i}</td><td>${internalQuestions[i]}</td>
+                </tr>
+                <tr>
+                    <td>A:</td>
+                    <td class="answers"><i>${internalAnswers[i]?internalAnswers[i]:''}</i></td>
+                </tr>
+            `;
+        }
+        
+    }
+    let table=tableOpener+tableRows+tableCloser;
+    document.getElementById("qaOut").innerHTML=tableLabel+table;
+
 
 }
 
@@ -50,6 +85,10 @@ function printQa(data)
 function writeToQuestionStatus(message)
 {
     document.getElementById("questionStatusIndicator").innerHTML=message;
+    if (message=='Record updated')
+    {
+        chapterButton(activeChapter);
+    }
 }
 
 function handleSubmit() 
@@ -95,6 +134,10 @@ function handleSubmit()
 function writeToAnswerStatus(message)
 {
     document.getElementById("answerStatusIndicator").innerHTML=message;
+    if (message=='Record updated')
+    {
+        chapterButton(activeChapter);
+    }
 }
 
 function handleSubmitAnswer()
